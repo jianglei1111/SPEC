@@ -1,0 +1,7 @@
+Query,Completion,HP-IQ,HP-SC,2W-IQ,2W-SC,Mu-IQ,Mu-SC
+Question,compete,63.9,63.4,59.6,60.0,34.4,37.9
+Question (M-q),last,63.5,64.0,60.3,67.3,35.0,36.2
+Admission score (SPEC-C),last,62.5,65.0,70.4,71.4,36.5,35.8
+Joint,last,63.7,64.5,75.8,71.5,38.3,38.5
+"Joint, shuffled trajectory",compete,63.5,63.2,58.5,58.9,32.1,35.8
+Joint (SPEC-J),compete,64.3,66.5,75.5,75.9,38.8,41.6

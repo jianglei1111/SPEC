@@ -1,0 +1,3 @@
+Write a passage to answer the given question:
+Question: {q}
+Passage:

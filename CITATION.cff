@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Rank by the Trajectory, Not the Question: Budgeted Evidence Delivery after Multi-Step Retrieval"
+authors:
+  - family-names: Jiang
+    given-names: Lei
+  - family-names: Liu
+    given-names: HongZhe
+license: MIT
+repository-code: "https://github.com/jianglei1111/SPEC"

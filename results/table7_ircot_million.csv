@@ -1,0 +1,6 @@
+Trajectories,Data,CS@B Q,CS@B SPEC-J,Ceiling,gpt Q,gpt SPEC-J,Llama Q,Llama SPEC-J,Llama M-q,Llama Full
+ircot,HP,72.3,83.1,87.2,60.0,65.9,52.1,60.5,n/a,55.6
+ircot,2W,35.1,55.2,56.4,53.0,66.9,37.2,50.5,n/a,51.5
+ircot,Mu,23.3,34.5,44.5,30.0,37.7,25.3,32.1,n/a,30.1
+eager-million,2W,46.4,73.9,78.8,-,-,41.2,53.0,41.9,47.5
+eager-million,Mu,28.0,35.4,40.1,-,-,24.2,27.4,24.6,23.8
