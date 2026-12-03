@@ -27,7 +27,7 @@ from spec.stats import holm, mcnemar, paired_ci, pooled_clustered  # noqa: E402
 OUT = ROOT / "results"
 GPT, QWEN, LLAMA = "gpt-4o-mini", "Qwen2.5-7B-Instruct", "Llama-3.1-8B-Instruct"
 READERS = [GPT, QWEN, LLAMA]
-T2_SEL = ["Orig", "Q", "Q+P", "M-q", "QE", "Provence", "SPEC-C", "SPEC-J"]
+T2_SEL = ["Orig", "Q", "Q+P", "M-q", "QE", "Provence", "PRF-U", "SPEC-C", "SPEC-J"]
 T3_SEL = T2_SEL + ["Full"]
 
 

@@ -76,10 +76,10 @@ One row per question and evaluated cell. The columns are:
 | `reader` | The reader model. |
 | `qid` | Question identifier. |
 | `answer` | The parsed answer. Empty when invalid. |
-| `conacc` | Containment accuracy over the answer and its aliases. |
+| `conacc` | Containment accuracy: the normalised canonical answer occurs in the normalised prediction (aliases are not used; they enter `alias_f1`). |
 | `alias_f1` | Best token F1 over the answer and its aliases. |
-| `invalid` | 1 if there was no non-empty text after "Answer:", even after one repair request. The raw response text was not stored. |
-| `input_tokens`, `output_tokens` | Reader token usage. |
+| `invalid` | 1 if the answer (the text after the last "Answer:", or the whole response if that marker is missing) was empty, even after one repair request. The raw response text was not stored. |
+| `input_tokens`, `output_tokens` | Reader token usage; 0 for invalid answers, which the paper's prompt-length averages exclude. |
 | `n_evidence` | Number of delivered units. |
 | `cs_at_b` | Whether the delivered units contain the complete gold support. |
 

@@ -6,8 +6,8 @@
 
 Prompt, evidence format, temperature 0, the single format-repair request and the scoring are those of the paper:
 the reader sees the question, the resolved intermediate answers (SC only) and the delivered units as
-"[i] title: text" lines in ranked order. An answer is *invalid* when the response contains no non-empty text after
-"Answer:" even after one repair request; it is scored 0. ``--budget 0`` delivers the full pool in retrieval order.
+"[i] title: text" lines in ranked order. The answer is the text after the last "Answer:", or the whole
+response if that marker is missing; it is *invalid* when empty even after one repair request, and is scored 0. ``--budget 0`` delivers the full pool in retrieval order.
 """
 from __future__ import annotations
 
@@ -77,7 +77,7 @@ def answer(rec, selector, budget, model):
             break
     refs = [rec["answer"], *rec["aliases"]]
     return {"qid": rec["qid"], "answer": ans, "invalid": int(ans is None),
-            "conacc": conacc(ans, refs) if ans else 0.0, "alias_f1": alias_f1(ans, refs) if ans else 0.0,
+            "conacc": conacc(ans, [rec["answer"]]) if ans else 0.0, "alias_f1": alias_f1(ans, refs) if ans else 0.0,
             "cs_at_b": float(complete_support(units, rec["gold"], rec["unit_level"])), "input_tokens": tok,
             "n_evidence": len(units)}
 

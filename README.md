@@ -22,7 +22,7 @@ keeps their licences; see [`data/README.md`](data/README.md).
 | Path | What it is |
 | --- | --- |
 | `spec/` | Self-contained package (numpy + scipy) with selectors, the packing rule, metrics, statistics, data loaders and an optional Qwen3-Reranker scorer. |
-| `data/pools/` | Frozen 30-unit terminal pools with trajectories, gold support and every cross-encoder score the paper uses (see the list below). |
+| `data/pools/` | Frozen terminal pools (up to 30 units) with trajectories, gold support and every cross-encoder score the paper uses (see the list below). |
 | `data/reader_outputs.csv.gz` | All 327,000 reader outputs behind the ConAcc results: 291,000 EAGER + 24,000 IRCoT + 12,000 million-unit. |
 | `data/qe_passages.jsonl.gz` | The query2doc pseudo passages written by gpt-4o-mini. |
 | `scripts/reproduce_tables.py` | Recomputes Tables 2–8 and the pool pseudo-relevance-feedback control, offline on a CPU. |
@@ -43,10 +43,10 @@ Python 3.10–3.12.
 ```bash
 python -m pip install -e ".[dev]"
 python -m pytest -q
-python scripts/reproduce_tables.py --check     # about 15 s; compares 329 cells with the paper
+python scripts/reproduce_tables.py --check     # about 15 s; compares 341 cells with the paper
 ```
 
-`--check` prints `checked 329 cells against the paper: 329 match, 0 differ`. The script recomputes:
+`--check` prints `checked 341 cells against the paper: 341 match, 0 differ`. The script recomputes:
 - coverage (CS@B, deliverable ceiling, late-gold AUC), by re-running the selectors and the packing rule on the
   frozen pools;
 - answer accuracy and the statistical tests (exact McNemar, Holm, question-clustered bootstrap), from the

@@ -68,7 +68,8 @@ def normalize_answer(text: str) -> str:
 
 
 def conacc(prediction: str, references) -> float:
-    """Containment accuracy: a normalised reference (answer or alias) occurs in the normalised prediction."""
+    """Containment accuracy: a normalised reference occurs in the normalised prediction.
+    The paper's ConAcc passes only the canonical answer; aliases enter Alias-F1 and EM only."""
     p = normalize_answer(prediction or "")
     return float(any((normalize_answer(r) in p) if normalize_answer(r) else not p for r in references))
 
