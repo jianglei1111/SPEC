@@ -168,42 +168,42 @@
  "table5": {
   "HP-IQ": {
    "Question R(q,c)": 0.67,
-   "Admission score (SPEC-C)": 0.77,
+   "Admission score (SPEC-C)": 0.83,
    "CombMAX over all queries": 0.82,
    "Joint query (SPEC-J)": 0.84,
    "Pairs": 4856
   },
   "HP-SC": {
    "Question R(q,c)": 0.8,
-   "Admission score (SPEC-C)": 0.82,
+   "Admission score (SPEC-C)": 0.85,
    "CombMAX over all queries": 0.88,
    "Joint query (SPEC-J)": 0.91,
    "Pairs": 3960
   },
   "2W-IQ": {
    "Question R(q,c)": 0.41,
-   "Admission score (SPEC-C)": 0.79,
+   "Admission score (SPEC-C)": 0.84,
    "CombMAX over all queries": 0.88,
    "Joint query (SPEC-J)": 0.89,
    "Pairs": 8280
   },
   "2W-SC": {
    "Question R(q,c)": 0.64,
-   "Admission score (SPEC-C)": 0.89,
+   "Admission score (SPEC-C)": 0.92,
    "CombMAX over all queries": 0.93,
    "Joint query (SPEC-J)": 0.96,
    "Pairs": 5111
   },
   "Mu-IQ": {
    "Question R(q,c)": 0.52,
-   "Admission score (SPEC-C)": 0.65,
+   "Admission score (SPEC-C)": 0.69,
    "CombMAX over all queries": 0.7,
    "Joint query (SPEC-J)": 0.72,
    "Pairs": 23043
   },
   "Mu-SC": {
    "Question R(q,c)": 0.83,
-   "Admission score (SPEC-C)": 0.69,
+   "Admission score (SPEC-C)": 0.82,
    "CombMAX over all queries": 0.88,
    "Joint query (SPEC-J)": 0.89,
    "Pairs": 9180
@@ -386,6 +386,68 @@
    "M-q": 5.23,
    "QE": 6.48,
    "Full": 2.62
+  }
+ },
+ "prf_control": {
+  "HP-IQ": {
+   "Q": 70.2,
+   "M-q-C": 70.7,
+   "PRF-T": 71.4,
+   "PRF-U": 79.3,
+   "SPEC-J": 77.6,
+   "ConAcc Q": 63.8,
+   "ConAcc PRF-U": 66.2,
+   "ConAcc SPEC-J": 64.3
+  },
+  "HP-SC": {
+   "Q": 73.9,
+   "M-q-C": 73.5,
+   "PRF-T": 75.0,
+   "PRF-U": 78.7,
+   "SPEC-J": 80.5,
+   "ConAcc Q": 65.2,
+   "ConAcc PRF-U": 65.8,
+   "ConAcc SPEC-J": 66.5
+  },
+  "2W-IQ": {
+   "Q": 51.5,
+   "M-q-C": 50.4,
+   "PRF-T": 47.8,
+   "PRF-U": 73.0,
+   "SPEC-J": 82.3,
+   "ConAcc Q": 60.4,
+   "ConAcc PRF-U": 71.1,
+   "ConAcc SPEC-J": 75.5
+  },
+  "2W-SC": {
+   "Q": 48.3,
+   "M-q-C": 47.6,
+   "PRF-T": 51.1,
+   "PRF-U": 73.9,
+   "SPEC-J": 84.6,
+   "ConAcc Q": 61.1,
+   "ConAcc PRF-U": 71.7,
+   "ConAcc SPEC-J": 75.9
+  },
+  "Mu-IQ": {
+   "Q": 36.2,
+   "M-q-C": 36.1,
+   "PRF-T": 36.0,
+   "PRF-U": 41.7,
+   "SPEC-J": 42.3,
+   "ConAcc Q": 33.8,
+   "ConAcc PRF-U": 38.8,
+   "ConAcc SPEC-J": 38.8
+  },
+  "Mu-SC": {
+   "Q": 41.3,
+   "M-q-C": 42.2,
+   "PRF-T": 41.5,
+   "PRF-U": 49.4,
+   "SPEC-J": 55.5,
+   "ConAcc Q": 36.9,
+   "ConAcc PRF-U": 39.4,
+   "ConAcc SPEC-J": 41.6
   }
  }
 }

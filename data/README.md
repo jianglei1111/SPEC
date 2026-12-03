@@ -71,7 +71,7 @@ One row per question and evaluated cell. The columns are:
 | --- | --- |
 | `retriever` | `eager`, `ircot` or `eager-million`. |
 | `config` | Configuration, for example `2wiki_iq`, or the dataset name for IRCoT. |
-| `selector` | Paper names, for example `SPEC-J`, `Q`, `M-q`, `SPEC-C`, `Provence`, `Full`, `Shuffled`, `M-adm`. |
+| `selector` | Paper names, for example `SPEC-J`, `Q`, `M-q`, `SPEC-C`, `Provence`, `Full`, `Shuffled`, `M-adm`, `PRF-U`. |
 | `budget` | Evidence budget in o200k tokens. |
 | `reader` | The reader model. |
 | `qid` | Question identifier. |

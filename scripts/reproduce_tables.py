@@ -133,7 +133,7 @@ def main():
     report.append(md("Table 4 - pooled ConAcc difference SPEC-J - selector (points), clustered 95% CI", hdr, rows))
 
     # ------------------------------------------------------------------ Table 5: late-gold AUC
-    fields = {"Question R(q,c)": "s_q", "Admission score (SPEC-C)": "s_adm_nobonus",
+    fields = {"Question R(q,c)": "s_q", "Admission score (SPEC-C)": "s_adm",
               "CombMAX over all queries": "combmax", "Joint query (SPEC-J)": "s_joint"}
     res["table5"], cols = {}, {}
     for c in EAGER_CONFIGS:
@@ -151,6 +151,25 @@ def main():
     rows = [[n] + [cols[LABEL[c]][n] for c in EAGER_CONFIGS] for n in [*fields, "Pairs"]]
     write_csv("table5_late_gold_auc.csv", hdr, rows)
     report.append(md("Table 5 - late-gold AUC", hdr, rows))
+    # mirror pair sets (Section 7.4): is the joint query's advantage specific to gold units?
+    mirror = {"early gold vs later non-gold": lambda g, n: g < n, "same-step gold vs non-gold (step > 1)": lambda g, n: g == n and g > 0}
+    rows, res["auc_mirror"] = [], {}
+    for name, cond in mirror.items():
+        for f, lab in (("s_q", "question"), ("s_joint", "joint")):
+            vals = []
+            for c in EAGER_CONFIGS:
+                pairs = []
+                for r in pools[c]:
+                    act = [u for u in r["units"] if u["admitted"]]
+                    gold = set(r["gold"])
+                    key = (lambda u: u["sentence_id"]) if r["unit_level"] == "sentence" else (lambda u: u["paragraph_id"])
+                    pairs += [(g[f], n[f]) for g in act if key(g) in gold for n in act
+                              if key(n) not in gold and cond(g["admit_step"], n["admit_step"])]
+                vals.append(round(auc(pairs), 2))
+            res["auc_mirror"][f"{name} | {lab}"] = dict(zip([LABEL[c] for c in EAGER_CONFIGS], vals))
+            rows.append([name, lab] + vals)
+    write_csv("auc_mirror_pairs.csv", ["Pairs", "Scoring"] + [LABEL[c] for c in EAGER_CONFIGS], rows)
+    report.append(md("Mirror pair sets - AUC", ["Pairs", "Scoring"] + [LABEL[c] for c in EAGER_CONFIGS], rows))
 
     # ------------------------------------------------------------------ Table 6: factorial and content control
     t6 = [("Question", "compete", "M-q-C"), ("Question (M-q)", "last", "M-q"),
@@ -231,6 +250,23 @@ def main():
         hdr = ["Config"] + sels
         write_csv("prf_control_csb.csv", hdr, rows)
         report.append(md("Pool pseudo-relevance feedback control - CS@B (%) at the primary budget", hdr, rows))
+        if all(cell(c, "PRF-U") for c in EAGER_CONFIGS):  # gpt-4o-mini accuracy of PRF-U
+            rows, pj, pq = [], [], []
+            for c in EAGER_CONFIGS:
+                C = {s: cell(c, s) for s in ("Q", "PRF-U", "SPEC-J")}
+                hs = sorted(C["Q"])
+                v = {s: [C[s][h]["conacc"] for h in hs] for s in C}
+                pj.append(mcnemar(v["SPEC-J"], v["PRF-U"])["p"])
+                pq.append(mcnemar(v["PRF-U"], v["Q"])["p"])
+                res["prf_control"][LABEL[c]].update({f"ConAcc {s}": pct(v[s]) for s in v})
+                rows.append([LABEL[c]] + [pct(v[s]) for s in ("Q", "PRF-U", "SPEC-J")])
+            for c, x, y in zip(EAGER_CONFIGS, holm(pj), holm(pq)):
+                res["prf_control"][LABEL[c]]["p_holm ConAcc SPEC-J vs PRF-U"] = x
+                res["prf_control"][LABEL[c]]["p_holm ConAcc PRF-U vs Q"] = y
+                rows[EAGER_CONFIGS.index(c)] += [f"{x:.2g}", f"{y:.2g}"]
+            hdr = ["Config", "Q", "PRF-U", "SPEC-J", "p_holm SPEC-J vs PRF-U", "p_holm PRF-U vs Q"]
+            write_csv("prf_control_conacc.csv", hdr, rows)
+            report.append(md("Pool pseudo-relevance feedback control - ConAcc (%), gpt-4o-mini", hdr, rows))
 
     (OUT / "tables.md").write_text("\n".join(report), encoding="utf-8")
     (OUT / "reproduced.json").write_text(json.dumps(res, indent=1), encoding="utf-8")

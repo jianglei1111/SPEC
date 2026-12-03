@@ -1,0 +1,5 @@
+Pairs,Scoring,HP-IQ,HP-SC,2W-IQ,2W-SC,Mu-IQ,Mu-SC
+early gold vs later non-gold,question,0.99,0.96,0.96,0.91,0.91,0.9
+early gold vs later non-gold,joint,0.99,0.97,0.99,0.98,0.9,0.91
+same-step gold vs non-gold (step > 1),question,0.9,0.88,0.79,0.7,0.69,0.83
+same-step gold vs non-gold (step > 1),joint,0.94,0.95,0.95,0.97,0.79,0.88

@@ -33,10 +33,19 @@
 | Scoring | HP-IQ | HP-SC | 2W-IQ | 2W-SC | Mu-IQ | Mu-SC |
 | --- | --- | --- | --- | --- | --- | --- |
 | Question R(q,c) | 0.67 | 0.8 | 0.41 | 0.64 | 0.52 | 0.83 |
-| Admission score (SPEC-C) | 0.77 | 0.82 | 0.79 | 0.89 | 0.65 | 0.69 |
+| Admission score (SPEC-C) | 0.83 | 0.85 | 0.84 | 0.92 | 0.69 | 0.82 |
 | CombMAX over all queries | 0.82 | 0.88 | 0.88 | 0.93 | 0.7 | 0.88 |
 | Joint query (SPEC-J) | 0.84 | 0.91 | 0.89 | 0.96 | 0.72 | 0.89 |
 | Pairs | 4856 | 3960 | 8280 | 5111 | 23043 | 9180 |
+
+### Mirror pair sets - AUC
+
+| Pairs | Scoring | HP-IQ | HP-SC | 2W-IQ | 2W-SC | Mu-IQ | Mu-SC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| early gold vs later non-gold | question | 0.99 | 0.96 | 0.96 | 0.91 | 0.91 | 0.9 |
+| early gold vs later non-gold | joint | 0.99 | 0.97 | 0.99 | 0.98 | 0.9 | 0.91 |
+| same-step gold vs non-gold (step > 1) | question | 0.9 | 0.88 | 0.79 | 0.7 | 0.69 | 0.83 |
+| same-step gold vs non-gold (step > 1) | joint | 0.94 | 0.95 | 0.95 | 0.97 | 0.79 | 0.88 |
 
 ### Table 6 - factorial and content control, ConAcc (%), gpt-4o-mini
 
@@ -80,3 +89,14 @@
 | 2W-SC | 48.3 | 47.6 | 51.1 | 73.9 | 84.6 |
 | Mu-IQ | 36.2 | 36.1 | 36.0 | 41.7 | 42.3 |
 | Mu-SC | 41.3 | 42.2 | 41.5 | 49.4 | 55.5 |
+
+### Pool pseudo-relevance feedback control - ConAcc (%), gpt-4o-mini
+
+| Config | Q | PRF-U | SPEC-J | p_holm SPEC-J vs PRF-U | p_holm PRF-U vs Q |
+| --- | --- | --- | --- | --- | --- |
+| HP-IQ | 63.8 | 66.2 | 64.3 | 0.082 | 0.017 |
+| HP-SC | 65.2 | 65.8 | 66.5 | 0.91 | 0.54 |
+| 2W-IQ | 60.4 | 71.1 | 75.5 | 0.0002 | 4.8e-15 |
+| 2W-SC | 61.1 | 71.7 | 75.9 | 0.00028 | 1.7e-15 |
+| Mu-IQ | 33.8 | 38.8 | 38.8 | 1 | 3.9e-06 |
+| Mu-SC | 36.9 | 39.4 | 41.6 | 0.12 | 0.047 |

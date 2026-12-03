@@ -1,7 +1,7 @@
 # SPEC: Rank by the Trajectory, Not the Question
 
 Code and frozen data for the paper **"Rank by the Trajectory, Not the Question: Budgeted Evidence Delivery after
-Multi-Step Retrieval"** (Lei Jiang, HongZhe Liu). The paper extends the WSDM 2027 Findings paper
+Multi-Step Retrieval"** (Lei Jiang, Hongzhe Liu). The paper extends the WSDM 2027 Findings paper
 [EAGER](https://github.com/jianglei1111/EAGER) with a method for the delivery stage.
 
 **The problem.** A multi-step retriever ends with a pool of evidence, and only part of that pool fits in the
@@ -23,7 +23,7 @@ keeps their licences; see [`data/README.md`](data/README.md).
 | --- | --- |
 | `spec/` | Self-contained package (numpy + scipy) with selectors, the packing rule, metrics, statistics, data loaders and an optional Qwen3-Reranker scorer. |
 | `data/pools/` | Frozen 30-unit terminal pools with trajectories, gold support and every cross-encoder score the paper uses (see the list below). |
-| `data/reader_outputs.csv.gz` | All 321,000 reader outputs behind the ConAcc results: 285,000 EAGER + 24,000 IRCoT + 12,000 million-unit. |
+| `data/reader_outputs.csv.gz` | All 327,000 reader outputs behind the ConAcc results: 291,000 EAGER + 24,000 IRCoT + 12,000 million-unit. |
 | `data/qe_passages.jsonl.gz` | The query2doc pseudo passages written by gpt-4o-mini. |
 | `scripts/reproduce_tables.py` | Recomputes Tables 2–8 and the pool pseudo-relevance-feedback control, offline on a CPU. |
 | `scripts/run_reader.py` | Re-runs the reader on any released pool through an OpenAI-compatible endpoint. |
@@ -43,10 +43,10 @@ Python 3.10–3.12.
 ```bash
 python -m pip install -e ".[dev]"
 python -m pytest -q
-python scripts/reproduce_tables.py --check     # about 15 s; compares 281 cells with the paper
+python scripts/reproduce_tables.py --check     # about 15 s; compares 329 cells with the paper
 ```
 
-`--check` prints `checked 281 cells against the paper: 281 match, 0 differ`. The script recomputes:
+`--check` prints `checked 329 cells against the paper: 329 match, 0 differ`. The script recomputes:
 - coverage (CS@B, deliverable ceiling, late-gold AUC), by re-running the selectors and the packing rule on the
   frozen pools;
 - answer accuracy and the statistical tests (exact McNemar, Holm, question-clustered bootstrap), from the
@@ -82,13 +82,15 @@ The released pools are the canonical inputs to every table. They were produced a
    the controller LLM.
 2. **IRCoT trajectories.** These come from the official IRCoT implementation with BM25 on the same questions, with
    gpt-4o-mini generating the chain of thought.
-3. **Cross-encoder scores.** All scores were computed with Qwen3-Reranker-0.6B in bf16 (`spec/scoring.py` has the
+3. **Cross-encoder scores.** All released scores were computed with Qwen3-Reranker-0.6B in bf16 (`spec/scoring.py` has the
    same prompt and scoring rule). Re-scoring a released pool gives the released scores up to bf16 batch-padding
-   noise: identical at the original batch size, and within about 0.1 otherwise.
+   noise: identical at the original batch size, and within about 0.1 otherwise. Scores of the two further
+   cross-encoders (Qwen3-Reranker-4B, BGE-reranker-v2-m3) and the run-to-run replicate are summarised in Online
+   Resource 2 of the paper and are not released here.
 4. **Readers.** The paper uses three readers:
-   - gpt-4o-mini, through the OpenAI API;
-   - Qwen2.5-7B-Instruct, through an OpenAI-compatible hosted endpoint;
-   - Llama-3.1-8B-Instruct.
+   - gpt-4o-mini (2024-07-18), through the OpenAI API;
+   - Qwen2.5-7B-Instruct, through the SiliconFlow API;
+   - Llama-3.1-8B-Instruct, self-hosted with vLLM 0.6.1 in bf16.
 
    All three ran at temperature 0 with the prompt in `prompts/`; `scripts/run_reader.py` re-runs any cell. Hosted
    models can change over time, so re-runs may differ slightly from the released outputs.
